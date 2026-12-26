@@ -1,6 +1,39 @@
-# d-complete: verification programs and supplementary material
+# Density and *d*-completeness of exponential type sequences
 
-This package constructs the residue families and terminal counting bounds required for eight density estimates in the paper. It then checks the exponential moments, tail bounds, scale coefficients, and all endpoint inequalities using exact integer and rational arithmetic.
+Yuchen Ding, Huixi Li, Honghu Liu and Zihan Zhang
+
+**[Read the preprint (PDF, 32 pages)](manuscript.pdf)** · [Download PDF](https://raw.githubusercontent.com/Latmaton/d-complete/main/manuscript.pdf)
+
+Let $p$ and $q$ be coprime integers with $|p|,|q|>1$. A *d*-representation of an integer $n$ is an expression for $n$ as a finite sum of distinct terms $p^a q^b$ with nonnegative integer exponents and no summand dividing another.
+
+## Main results
+
+- For $(p,q)=(2,5)$, the *d*-representable positive integers have natural density $1$. This disproves the conjecture of Yu and Chen for this pair.
+- For $(-3,2)$, every nonzero integer has infinitely many *d*-representations.
+- For $(-2,3)$, a nonzero integer $n$ is *d*-representable if and only if
+
+  $$
+  \frac{n}{3^{v_3(n)}}\equiv 1\pmod{3}.
+  $$
+
+  Here $v_3(n)$ is the exponent of $3$ in $|n|$. Every such integer has infinitely many *d*-representations. In particular, exactly one of $n$ and $-n$ is *d*-representable for each positive integer $n$.
+
+We call the sequence *d*-complete over the integers if every integer of sufficiently large absolute value has a *d*-representation. We prove that this requires $|p|$ and $|q|$ to be prime and each base to be a primitive root modulo the absolute value of the other.
+
+We also give a general criterion for determining the density of *d*-representable integers. For signed bases, we count integers in $[-x,x]$ and divide by $2x$. The resulting density is $1$ for $(-5,2)$, $(-2,\pm5)$ and $(-2,\pm7)$, and $1/2$ for $(-2,\pm3)$.
+
+For three pairwise coprime bases of absolute value greater than $1$, at least one of which is negative, every nonzero integer has a *d*-representation.
+
+## Earlier computations
+
+The programs and saved results in this repository verify eight lower bounds from an earlier version of the paper. The numerical targets below refer to those bounds. The current preprint gives the exact densities in Section 4 and proves the characterization for $(-2,3)$ in Section 5 without using these computations.
+
+[Mathematical notes](docs/00_overview.md) · [Parameters](supplement/README.md) · [Saved results](results/README.md) · [Verification records](validation/README.md)
+
+<details>
+<summary>Reproducing the eight earlier lower bounds</summary>
+
+This package constructs the residue families and terminal counting bounds required for the eight earlier density estimates. It then checks the exponential moments, tail bounds, scale coefficients, and all endpoint inequalities using exact integer and rational arithmetic.
 
 The mathematical notes establish each recurrence before explaining its implementation. The positive terminal construction is presented through lemmas and propositions, with supplementary proofs. Complete parameter tables, numerical records, and independent checks are included.
 
@@ -91,7 +124,7 @@ The source files have the following roles.
 
 ## 3. Cases and targets
 
-| Program order `(p,q)` | Target in the paper | Target that the program must strictly exceed |
+| Program order `(p,q)` | Earlier lower bound | Target that the program must strictly exceed |
 | --- | --- | --- |
 | `(5,2)` | `9/10` | `9001/10000` |
 | `(-2,3)` | `159/500` | `159/500` |
@@ -151,4 +184,6 @@ The positive height recurrence uses exact integer lookups to extract powers of t
 
 For `(-2,3)`, the terminal window is `[-300000000,300000000]`. Only positions congruent to `1 mod 3` are stored, so the two main Boolean arrays occupy about 400 million bytes. The other four window constructions use radius `10000000`. The terminal bound for each case involving `7` follows directly from two single-term representations. All bounds are listed in the supplement.
 
-These programs verify eight fixed numerical instances of the paper's criterion. After changing parameters, check that the mathematical constructions still apply, regenerate the tables, and repeat the relevant full verification. The [overview](docs/00_overview.md) explains the respective roles of proof and computation.
+These programs verify eight fixed numerical instances of the earlier lower bound criterion. After changing parameters, check that the mathematical constructions still apply, regenerate the tables, and repeat the relevant full verification. The [overview](docs/00_overview.md) explains the respective roles of proof and computation.
+
+</details>
