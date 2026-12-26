@@ -2,31 +2,33 @@
 
 Yuchen Ding, Huixi Li, Honghu Liu and Zihan Zhang
 
-**[Read the preprint (PDF, 32 pages)](manuscript.pdf)** · [Download PDF](https://raw.githubusercontent.com/Latmaton/d-complete/main/manuscript.pdf)
+**[Read the preprint (PDF, 30 pages)](manuscript.pdf)** · [Download PDF](https://raw.githubusercontent.com/Latmaton/d-complete/main/manuscript.pdf)
 
-Let $p$ and $q$ be coprime integers with $|p|,|q|>1$. A *d*-representation of an integer $n$ is an expression for $n$ as a finite sum of distinct terms $p^a q^b$ with nonnegative integer exponents and no summand dividing another.
+Let $p$ and $q$ be coprime integers with $|p|,|q|>1$. An integer $n$ is *d*-representable if it is a finite sum of distinct terms $p^a q^b$ with nonnegative integer exponents and no summand dividing another. We call such a sum a *d*-representation of $n$.
 
 ## Main results
 
-- For $(p,q)=(2,5)$, the *d*-representable positive integers have natural density $1$. This disproves the conjecture of Yu and Chen for this pair.
-- For $(-3,2)$, every nonzero integer has infinitely many *d*-representations.
-- For $(-2,3)$, a nonzero integer $n$ is *d*-representable if and only if
+For $(p,q)=(2,5)$, the *d*-representable positive integers have natural density $1$. This settles the density question of Erdős and Lewin for this pair and disproves the corresponding conjecture of Yu and Chen. The proof uses a general density criterion established in Section 4.
 
-  $$
-  \frac{n}{3^{v_3(n)}}\equiv 1\pmod{3}.
-  $$
+We then allow negative bases. We call the sequence *d*-complete over the integers if every integer of sufficiently large absolute value has a *d*-representation. We prove that this requires $|p|$ and $|q|$ to be prime and each base to be a primitive root modulo the absolute value of the other.
 
-  Here $v_3(n)$ is the exponent of $3$ in $|n|$. Every such integer has infinitely many *d*-representations. In particular, exactly one of $n$ and $-n$ is *d*-representable for each positive integer $n$.
+When $|p|$ is prime and at least one base is negative, Theorem 5.1 gives a finite criterion under which a congruence determines exactly which nonzero integers are *d*-representable. We apply it to nine pairs.
 
-We call the sequence *d*-complete over the integers if every integer of sufficiently large absolute value has a *d*-representation. We prove that this requires $|p|$ and $|q|$ to be prime and each base to be a primitive root modulo the absolute value of the other.
+| Bases $(p,q)$ | When is $n$ *d*-representable? | Density |
+| --- | --- | --- |
+| $(-3,2)$, $(-5,2)$, $(-2,\pm 5)$, $(-2,\pm 7)$ | Every nonzero integer is *d*-representable. | $1$ |
+| $(-2,q)$ with $q=\pm 3$ | $n/q^{v_3(n)}\equiv 1\pmod{3}$ | $1/2$ |
+| $(3,-4)$ | $v_2(n)$ is even. | $2/3$ |
 
-We also give a general criterion for determining the density of *d*-representable integers. For signed bases, we count integers in $[-x,x]$ and divide by $2x$. The resulting density is $1$ for $(-5,2)$, $(-2,\pm5)$ and $(-2,\pm7)$, and $1/2$ for $(-2,\pm3)$.
+Here $v_\ell(n)$ denotes the exponent of the prime $\ell$ in $|n|$. For $q=-3$, the denominator in the second row is $(-3)^{v_3(n)}$. The densities in the table are taken over $[-x,x]$, with normalization $2x$.
 
-For three pairwise coprime bases of absolute value greater than $1$, at least one of which is negative, every nonzero integer has a *d*-representation.
+For all nine pairs, every *d*-representable nonzero integer $n$ has infinitely many distinct *d*-representations. In at least one of them, the sum of the absolute values of the summands is $O(|n|)$.
+
+For three pairwise coprime bases of absolute value greater than $1$, at least one of which is negative, every nonzero integer has a *d*-representation (Theorem 6.2).
 
 ## Earlier computations
 
-The programs and saved results in this repository verify eight lower bounds from an earlier version of the paper. The numerical targets below refer to those bounds. The current preprint gives the exact densities in Section 4 and proves the characterization for $(-2,3)$ in Section 5 without using these computations.
+The programs and saved results below verify eight lower bounds from an earlier version of the paper. The finite checks used in Sections 4 and 5 of the current preprint are separate and are not included in this package.
 
 [Mathematical notes](docs/00_overview.md) · [Parameters](supplement/README.md) · [Saved results](results/README.md) · [Verification records](validation/README.md)
 
